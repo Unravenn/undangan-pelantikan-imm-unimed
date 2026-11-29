@@ -45,6 +45,20 @@ body.lock-scroll {
   overflow: hidden;
 }
 
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform;
+}
+
 /* SAMPUL */
 .cover {
   position: fixed;
@@ -305,6 +319,7 @@ button, .btn-outline, .btn-gold {
   max-width: 500px;
   margin: 0 auto;
   padding: 1.5rem 1rem 5rem;
+  perspective: 1100px;
 }
 
 .card {
@@ -312,24 +327,66 @@ button, .btn-outline, .btn-gold {
   border: 1px solid var(--gold-line);
   border-radius: 16px;
   padding: 1.6rem 1.35rem;
-  margin-bottom: 1rem;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  margin-bottom: 1.15rem;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+  transform-style: preserve-3d;
 }
 
 .reveal {
   opacity: 0;
-  transform: translateY(24px) scale(0.985);
-  transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: perspective(1000px) rotateX(-16deg) translateY(34px) scale(0.95);
+  transform-origin: center top;
+  transition: opacity 0.65s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+}
+
+.card .section-kicker,
+.card .section-title,
+.card .salam,
+.card .desc {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card.visible .section-kicker {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.06s;
+}
+
+.card.visible .section-title,
+.card.visible .salam {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.14s;
+}
+
+.card.visible .desc {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.24s;
+}
+
+.card .gallery-stage {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.65s ease 0.18s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.card.visible .gallery-stage {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .card .hairline {
   transform: scaleX(0);
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
 }
 
 .card.visible .hairline {
@@ -338,7 +395,12 @@ button, .btn-outline, .btn-gold {
 
 .card.visible .stagger-item {
   animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--i, 0) * 55ms);
+  animation-delay: calc(var(--i, 0) * 45ms + 120ms);
+}
+
+.card.visible .cd-box.stagger-item {
+  animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--i, 0) * 80ms + 100ms);
 }
 
 .center {
@@ -1051,6 +1113,39 @@ label, .field-label {
   opacity: 0.8;
 }
 
+/* TOMBOL KEMBALI KE ATAS */
+.back-top-btn {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 45;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(24, 6, 8, 0.94);
+  border: 1px solid var(--gold-line-strong);
+  color: var(--gold-soft);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.back-top-btn.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-top-btn:hover {
+  background: rgba(212, 175, 55, 0.2);
+}
+
 /* TOMBOL MUSIK MENGAMBANG */
 .music-fab {
   position: fixed;
@@ -1121,11 +1216,22 @@ label, .field-label {
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: perspective(600px) rotateX(-20deg) translateY(14px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: perspective(600px) rotateX(0deg) translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -1147,9 +1253,16 @@ label, .field-label {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cover, .reveal, .toast, .card .hairline, .bph-row { transition: none; }
-  .reveal { opacity: 1; transform: none; }
+  .cover, .reveal, .toast, .card .hairline, .bph-row,
+  .card .section-kicker, .card .section-title, .card .salam, .card .desc, .card .gallery-stage, .back-top-btn {
+    transition: none;
+  }
+  .reveal, .card .section-kicker, .card .section-title, .card .salam, .card .desc, .card .gallery-stage {
+    opacity: 1;
+    transform: none;
+  }
   .card .hairline { transform: scaleX(1); }
-  .card.visible .stagger-item { animation: none; }
+  .card.visible .stagger-item,
+  .card.visible .cd-box.stagger-item { animation: none; }
   .music-fab.playing .music-bars i { animation: none; height: 9px; }
 }

@@ -159,6 +159,8 @@ const el = {
   refreshBtn: $('refresh-btn'),
   copyAddressBtn: $('copy-address-btn'),
   calendarLink: $('calendar-link'),
+  scrollProgress: $('scroll-progress'),
+  backToTop: $('back-to-top'),
   toast: $('toast')
 };
 
@@ -233,21 +235,40 @@ el.musicToggle.addEventListener('click', async () => {
   }
 });
 
-/* --- Scroll Reveal --- */
+/* --- Scroll Reveal & Progress --- */
 function startRevealObserver() {
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else if (entry.boundingClientRect.top > window.innerHeight * 0.95) {
+          entry.target.classList.remove('visible');
+        }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.08, rootMargin: '0px 0px -25px 0px' }
   );
 
   document.querySelectorAll('.reveal').forEach((section) => revealObserver.observe(section));
 }
+
+let scrollTicking = false;
+window.addEventListener('scroll', () => {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(() => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    el.scrollProgress.style.transform = `scaleX(${progress})`;
+    el.backToTop.classList.toggle('show', window.scrollY > 360);
+    scrollTicking = false;
+  });
+}, { passive: true });
+
+el.backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 
 /* --- Galeri & Lightbox --- */
 function setGaleri(index) {
@@ -345,8 +366,8 @@ function renderBph() {
 
 renderBph();
 
-// Stagger otomatis untuk item countdown & detail acara
-document.querySelectorAll('.cd-box, .detail-item, .venue-box, .action-row .btn-outline').forEach((node, idx) => {
+// Stagger otomatis untuk item countdown, galeri, & detail acara
+document.querySelectorAll('.cd-box, .detail-item, .venue-box, .action-row .btn-outline, .thumb-btn').forEach((node, idx) => {
   node.classList.add('stagger-item');
   node.style.setProperty('--i', idx % 4);
 });
