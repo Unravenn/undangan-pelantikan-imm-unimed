@@ -36,7 +36,6 @@ body {
     radial-gradient(circle at 50% 0%, rgba(92, 18, 27, 0.55), rgba(20, 5, 7, 0.9) 70%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.11' stroke-width='1'%3E%3Cpath d='M48 8 C58 22, 58 36, 48 48 C38 36, 38 22, 48 8 Z'/%3E%3Cpath d='M48 88 C58 74, 58 60, 48 48 C38 60, 38 74, 48 88 Z'/%3E%3Cpath d='M8 48 C22 38, 36 38, 48 48 C36 58, 22 58, 8 48 Z'/%3E%3Cpath d='M88 48 C74 38, 60 38, 48 48 C60 58, 74 58, 88 48 Z'/%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='96' cy='0' r='16'/%3E%3Ccircle cx='0' cy='96' r='16'/%3E%3Ccircle cx='96' cy='96' r='16'/%3E%3Ccircle cx='48' cy='24' r='1.5' fill='%23d4af37' fill-opacity='0.14'/%3E%3Ccircle cx='48' cy='72' r='1.5' fill='%23d4af37' fill-opacity='0.14'/%3E%3Ccircle cx='24' cy='48' r='1.5' fill='%23d4af37' fill-opacity='0.14'/%3E%3Ccircle cx='72' cy='48' r='1.5' fill='%23d4af37' fill-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 100% 100%, 96px 96px;
-  background-attachment: fixed, scroll;
   color: var(--ivory);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -309,13 +308,12 @@ button, .btn-outline, .btn-gold {
 }
 
 .card {
-  background: rgba(34, 9, 12, 0.92);
+  background: rgba(34, 9, 12, 0.94);
   border: 1px solid var(--gold-line);
   border-radius: 16px;
   padding: 1.6rem 1.35rem;
   margin-bottom: 1rem;
-  backdrop-filter: blur(4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
 .reveal {
@@ -461,7 +459,7 @@ button, .btn-outline, .btn-gold {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(16, 4, 5, 0.65);
+  background: rgba(16, 4, 5, 0.78);
   border: 1px solid var(--gold-line);
   color: var(--ivory);
   font-size: 1.35rem;
@@ -469,7 +467,6 @@ button, .btn-outline, .btn-gold {
   display: flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(4px);
 }
 
 .gallery-nav:hover {
@@ -487,14 +484,13 @@ button, .btn-outline, .btn-gold {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: rgba(16, 4, 5, 0.65);
+  background: rgba(16, 4, 5, 0.78);
   border: 1px solid var(--gold-line);
   color: var(--gold-soft);
   font-size: 0.88rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(4px);
 }
 
 .gallery-zoom:hover {
@@ -1066,13 +1062,12 @@ label, .field-label {
   gap: 0.45rem;
   padding: 0.55rem 0.9rem;
   border-radius: 99px;
-  background: rgba(24, 6, 8, 0.9);
+  background: rgba(24, 6, 8, 0.94);
   border: 1px solid var(--gold-line-strong);
   color: var(--gold-soft);
   font-size: 0.76rem;
   font-weight: 500;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
 .music-bars {
