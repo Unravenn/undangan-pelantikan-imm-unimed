@@ -181,7 +181,7 @@ function showToast(message) {
 /* --- Musik & Sampul --- */
 function updateMusicUI(isPlaying) {
   el.musicToggle.classList.toggle('playing', isPlaying);
-  el.musicLabel.textContent = isPlaying ? 'Hymne IMM' : 'Putar Hymne';
+  el.musicLabel.textContent = isPlaying ? 'Mars' : 'Putar Mars';
 }
 
 function removeAutoplayFallback() {
