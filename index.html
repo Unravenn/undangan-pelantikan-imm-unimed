@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pelantikan — PK IMM K.H. Ahmad Dahlan FMIPA UNIMED</title>
+  <meta name="description" content="Undangan resmi Pelantikan Pimpinan Komisariat Ikatan Mahasiswa Muhammadiyah K.H. Ahmad Dahlan FMIPA UNIMED." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="lock-scroll">
+
+  <!-- SAMPUL DEPAN -->
+  <section id="cover" class="cover" aria-label="Sampul Undangan">
+    <div class="cover-bg" aria-hidden="true"></div>
+    <div class="cover-frame">
+      <div class="cover-top">
+        <div class="logo-row">
+          <img src="assets/logo-unimed.png" alt="Logo UNIMED" class="logo logo-unimed" />
+          <img src="assets/logo-imm.png" alt="Logo IMM" class="logo logo-center" />
+          <img src="assets/logo-komisariat.png" alt="Logo PK IMM K.H. Ahmad Dahlan" class="logo logo-komisariat" />
+        </div>
+        <p class="eyebrow">UNDANGAN PELANTIKAN</p>
+        <h1 class="cover-heading">
+          PK IMM K.H. Ahmad Dahlan
+          <span>FMIPA Universitas Negeri Medan</span>
+        </h1>
+      </div>
+
+      <div class="cover-divider" aria-hidden="true"><span></span></div>
+
+      <div class="guest-card">
+        <p class="guest-label">Kepada Yth. Pimpinan / Delegasi</p>
+        <h2 id="cover-guest-name" class="guest-name">Tamu Undangan</h2>
+        <button id="open-btn" type="button" class="btn-gold">
+          Buka Undangan
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTEN UTAMA -->
+  <main class="container" id="main-content">
+
+    <!-- SAMBUTAN -->
+    <section class="card reveal">
+      <div class="logo-row logo-row-compact">
+        <img src="assets/logo-unimed.png" alt="Logo UNIMED" class="logo logo-unimed" />
+        <img src="assets/logo-imm.png" alt="Logo IMM" class="logo logo-center" />
+        <img src="assets/logo-komisariat.png" alt="Logo PK IMM K.H. Ahmad Dahlan" class="logo logo-komisariat" />
+      </div>
+      <p class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+      <div class="hairline" aria-hidden="true"></div>
+      <p id="sambutan-desc" class="desc">
+        Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Kanda, Yunda, serta Saudara/i sekalian untuk menghadiri acara <strong>Pelantikan Pimpinan Komisariat Ikatan Mahasiswa Muhammadiyah K.H. Ahmad Dahlan FMIPA UNIMED</strong>.
+      </p>
+    </section>
+
+    <!-- SUSUNAN BPH -->
+    <section class="card reveal" aria-label="Susunan Kepengurusan BPH">
+      <p class="section-kicker">Susunan Kepengurusan</p>
+      <h3 class="section-title">Badan Pimpinan Harian PK K.H. Ahmad Dahlan Universitas Negeri Medan P.A. 2026–2027</h3>
+      <div id="bph-list" class="bph-groups"></div>
+    </section>
+
+    <!-- HITUNG MUNDUR -->
+    <section class="card reveal">
+      <p class="section-kicker">Menuju Hari Pelaksanaan</p>
+      <div id="countdown-grid" class="countdown" aria-live="polite">
+        <div class="cd-box">
+          <span id="days">00</span>
+          <small>Hari</small>
+        </div>
+        <div class="cd-box">
+          <span id="hours">00</span>
+          <small>Jam</small>
+        </div>
+        <div class="cd-box">
+          <span id="minutes">00</span>
+          <small>Menit</small>
+        </div>
+        <div class="cd-box">
+          <span id="seconds">00</span>
+          <small>Detik</small>
+        </div>
+      </div>
+      <p id="countdown-status" class="countdown-status hidden"></p>
+    </section>
+
+    <!-- WAKTU & TEMPAT -->
+    <section class="card reveal">
+      <p class="section-kicker">Waktu &amp; Tempat</p>
+      <h3 class="section-title">Detail Pelaksanaan</h3>
+
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">Hari / Tanggal</span>
+          <strong class="detail-value">Ahad, 6 Desember 2026</strong>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Pukul</span>
+          <strong class="detail-value">09.00 WIB – Selesai</strong>
+        </div>
+      </div>
+
+      <div class="venue-box">
+        <span class="detail-label">Lokasi Acara</span>
+        <strong class="venue-name">Aula BPSDM Sumut</strong>
+        <p class="venue-addr">Jl. Ngalengko No. 1, Medan Timur, Kota Medan</p>
+      </div>
+
+      <div class="action-row">
+        <a href="https://maps.google.com/?q=BPSDM+Provinsi+Sumatera+Utara+Medan" target="_blank" rel="noopener noreferrer" class="btn-outline">
+          Buka Maps
+        </a>
+        <button type="button" id="copy-address-btn" class="btn-outline">
+          Salin Alamat
+        </button>
+        <a id="calendar-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline">
+          Simpan Kalender
+        </a>
+      </div>
+    </section>
+
+    <!-- GALERI KEBERSAMAAN -->
+    <section class="card reveal" aria-label="Galeri Kebersamaan">
+      <p class="section-kicker">Dokumentasi</p>
+      <h3 class="section-title">Galeri Kegiatan</h3>
+
+      <div class="gallery-stage" id="gallery-stage">
+        <img id="gallery-main" src="assets/galeri-1.jpeg" alt="Dokumentasi PK IMM K.H. Ahmad Dahlan FMIPA UNIMED" class="gallery-img" loading="eager" />
+        <div class="gallery-overlay">
+          <span id="gallery-caption" class="gallery-caption">Pimpinan Harian PK IMM K.H. Ahmad Dahlan FMIPA UNIMED</span>
+          <span id="gallery-counter" class="gallery-counter">1 / 4</span>
+        </div>
+        <button type="button" id="gallery-prev" class="gallery-nav prev" aria-label="Foto sebelumnya">&#8249;</button>
+        <button type="button" id="gallery-next" class="gallery-nav next" aria-label="Foto berikutnya">&#8250;</button>
+        <button type="button" id="gallery-zoom" class="gallery-zoom" aria-label="Perbesar foto" title="Lihat ukuran penuh">&#x26F6;</button>
+      </div>
+
+      <div class="gallery-thumbs" id="gallery-thumbs" role="tablist" aria-label="Pilih foto">
+        <button type="button" class="thumb-btn active" data-index="0" aria-label="Foto 1">
+          <img src="assets/galeri-1.jpeg" alt="Foto 1" loading="lazy" />
+        </button>
+        <button type="button" class="thumb-btn" data-index="1" aria-label="Foto 2">
+          <img src="assets/galeri-2.jpeg" alt="Foto 2" loading="lazy" />
+        </button>
+        <button type="button" class="thumb-btn" data-index="2" aria-label="Foto 3">
+          <img src="assets/galeri-3.jpeg" alt="Foto 3" loading="lazy" />
+        </button>
+        <button type="button" class="thumb-btn" data-index="3" aria-label="Foto 4">
+          <img src="assets/galeri-4.jpg" alt="Foto 4" loading="lazy" />
+        </button>
+      </div>
+    </section>
+
+    <!-- KONFIRMASI KEHADIRAN -->
+    <section class="card reveal" id="rsvp-section">
+      <p class="section-kicker">Reservasi</p>
+      <h3 class="section-title">Konfirmasi Kehadiran</h3>
+      <p class="helper-text">Cari dan pilih nama instansi atau komisariat Anda di bawah ini.</p>
+
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="search-guest"
+          placeholder="Cari instansi (misal: HMJ Fisika, PK IMM)..."
+          autocomplete="off"
+        />
+        <button type="button" id="clear-search" class="clear-btn hidden" aria-label="Hapus pencarian">&times;</button>
+      </div>
+
+      <div id="guest-list" class="guest-list" role="listbox" aria-label="Daftar Instansi Tamu"></div>
+
+      <form id="rsvp-form" class="rsvp-box hidden">
+        <div class="selected-header">
+          <div>
+            <p class="selected-label">Undangan Terpilih</p>
+            <p id="selected-guest-name" class="selected-name">-</p>
+          </div>
+          <button type="button" id="change-guest-btn" class="btn-text">Ganti</button>
+        </div>
+
+        <label for="rep-name">Nama Perwakilan / Delegasi <span class="opt">(Opsional)</span></label>
+        <input type="text" id="rep-name" placeholder="Contoh: Ahmad Fauzan" maxlength="80" />
+
+        <span class="field-label">Keterangan Kehadiran</span>
+        <div class="status-toggle" role="radiogroup" aria-label="Keterangan Kehadiran">
+          <label class="status-option">
+            <input type="radio" name="rsvp-status" value="Hadir" checked />
+            <span>InsyaAllah Hadir</span>
+          </label>
+          <label class="status-option">
+            <input type="radio" name="rsvp-status" value="Berhalangan" />
+            <span>Berhalangan</span>
+          </label>
+        </div>
+
+        <button type="submit" id="submit-rsvp" class="btn-gold">Kirim Konfirmasi</button>
+      </form>
+    </section>
+
+    <!-- DAFTAR KONFIRMASI TAMU -->
+    <section class="card reveal">
+      <div class="list-header">
+        <div>
+          <p class="section-kicker">Kehadiran</p>
+          <h3 class="section-title">Daftar Konfirmasi</h3>
+        </div>
+        <button type="button" id="refresh-btn" class="btn-icon" title="Muat ulang data" aria-label="Muat ulang daftar konfirmasi">
+          ↻
+        </button>
+      </div>
+
+      <div id="rsvp-stats" class="stats-bar hidden">
+        <span><strong id="stat-total">0</strong> Total</span>
+        <span class="dot">•</span>
+        <span class="stat-hadir"><strong id="stat-hadir">0</strong> Hadir</span>
+        <span class="dot">•</span>
+        <span class="stat-absen"><strong id="stat-absen">0</strong> Berhalangan</span>
+      </div>
+
+      <div id="filter-tabs" class="filter-tabs hidden" role="tablist">
+        <button type="button" class="filter-tab active" data-filter="all">Semua</button>
+        <button type="button" class="filter-tab" data-filter="Hadir">Hadir</button>
+        <button type="button" class="filter-tab" data-filter="Berhalangan">Berhalangan</button>
+      </div>
+
+      <div id="attendee-list" class="attendee-list">
+        <p class="helper-text center">Memuat data kehadiran...</p>
+      </div>
+    </section>
+
+    <footer class="footer reveal">
+      <p>PK IMM K.H. Ahmad Dahlan FMIPA UNIMED</p>
+      <span>Medan, 2026</span>
+    </footer>
+  </main>
+
+  <!-- TOMBOL MUSIK MENGAMBANG -->
+  <button id="music-toggle" type="button" class="music-fab" aria-label="Putar atau jeda Hymne IMM" title="Hymne IMM">
+    <span class="music-bars" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <span id="music-label">Putar Hymne</span>
+  </button>
+
+  <!-- LIGHTBOX FOTO -->
+  <dialog id="lightbox" class="lightbox" aria-label="Pratinjau Foto">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Tutup pratinjau">&times;</button>
+    <img id="lightbox-img" src="" alt="Dokumentasi PK IMM K.H. Ahmad Dahlan" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </dialog>
+
+  <!-- NOTIFIKASI TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <audio id="bg-music" src="assets/musik.mp3" loop preload="auto" autoplay></audio>
+  <script src="script.js"></script>
+</body>
+</html>
