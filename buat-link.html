@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Link Undangan — PK IMM K.H. Ahmad Dahlan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .gen-container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+    }
+    .gen-header {
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+    .gen-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .gen-row input {
+      margin-bottom: 0;
+    }
+    .preview-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold-line);
+      border-radius: 10px;
+      padding: 0.9rem;
+      margin: 0.75rem 0;
+      font-size: 0.8rem;
+      color: var(--ivory-muted);
+      word-break: break-all;
+      white-space: pre-wrap;
+    }
+    .preview-url {
+      color: var(--gold-soft);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .gen-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .bulk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+    .bulk-item {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .bulk-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+    .bulk-link {
+      font-size: 0.72rem;
+      color: var(--ivory-dim);
+      word-break: break-all;
+    }
+    .bulk-btns {
+      display: flex;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+    .btn-mini {
+      padding: 0.4rem 0.65rem;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-line);
+      color: var(--gold-soft);
+      text-decoration: none;
+    }
+    .btn-mini:hover {
+      background: rgba(212, 175, 55, 0.25);
+    }
+    @media (max-width: 480px) {
+      .gen-actions { grid-template-columns: 1fr; }
+      .bulk-item { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="gen-container">
+    <header class="gen-header">
+      <p class="section-kicker">Khusus Panitia</p>
+      <h1 class="section-title" style="font-size: 1.75rem;">Generator Link Undangan</h1>
+      <p class="helper-text">Buat link khusus per penerima lengkap dengan teks pengantar WhatsApp.</p>
+    </header>
+
+    <section class="card">
+      <label for="base-url">Link Utama Website (otomatis terdeteksi saat sudah online)</label>
+      <input type="text" id="base-url" placeholder="https://domain-kamu.vercel.app" />
+
+      <label for="custom-guest">Nama Penerima / Instansi</label>
+      <div class="gen-row">
+        <input type="text" id="custom-guest" placeholder="Ketik atau pilih dari daftar di bawah..." />
+        <button type="button" id="preview-tab-btn" class="btn-outline">Pratinjau</button>
+      </div>
+
+      <div id="result-area" class="hidden">
+        <div class="preview-box">
+          <span id="generated-url" class="preview-url"></span>
+          <div id="generated-wa"></div>
+        </div>
+
+        <div class="gen-actions">
+          <button type="button" id="copy-link-btn" class="btn-outline">Salin Link Saja</button>
+          <button type="button" id="copy-wa-btn" class="btn-gold">Salin Pesan + Link</button>
+          <a id="send-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline">Kirim via WhatsApp</a>
+          <a href="index.html" class="btn-outline">Lihat Halaman Utama</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <div>
+          <p class="section-kicker">Daftar Tamu</p>
+          <h2 class="section-title">Semua Penerima (47)</h2>
+        </div>
+        <button type="button" id="copy-all-btn" class="btn-mini">Salin Semua Link</button>
+      </div>
+
+      <input type="text" id="filter-bulk" placeholder="Cari instansi..." />
+      <div id="bulk-list" class="bulk-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DAFTAR_TAMU = [
+      'PC IMM Kota Medan',
+      'Senior Alumni',
+      'Undangan Cabang Pembukaan',
+      'PK IMM K.H. Mas Mansyur UNIMED',
+      'PK IMM Prof. Dr. Hamka UNIMED',
+      'PK IMM K.H. Ahmad Badawi UNIMED',
+      'PK IMM Eksakta USU',
+      'PK IMM Soshum USU',
+      'PK IMM FITK UINSU',
+      'PK IMM FIS UINSU',
+      'PK IMM FUSI UINSU',
+      'PK IMM FDK UINSU',
+      'PK IMM FEBI UINSU',
+      'PK IMM FKM UINSU',
+      'PK IMM FSH UINSU',
+      'PK IMM FST UINSU',
+      'PK IMM FISIP UMSU',
+      'PK IMM FEB UMSU',
+      'PK IMM FATEK UMSU',
+      'PK IMM FH UMSU',
+      'PK IMM FAI UMSU',
+      'PK IMM FKIP UMSU',
+      'PK IMM FAPERTA UMSU',
+      'PK IMM FIKTI UMSU',
+      'PK IMM FK UMSU',
+      'Pramuka',
+      'Mapala',
+      'PMI',
+      'HMI FMIPA',
+      'IKKBK',
+      'UKMI',
+      'KAMMI',
+      'LP2IM',
+      'MENWA',
+      'SEMA FMIPA',
+      'SEMA',
+      'HMJ FISIKA',
+      'HMJ KIMIA',
+      'HMJ BIOLOGI',
+      'HMJ MATEMATIKA',
+      'IQ',
+      'IKBKF',
+      'IMKA',
+      'GMKI',
+      'GMNI',
+      'PMII',
+      'UKM Marching Band'
+    ];
+
+    const baseUrlInput = document.getElementById('base-url');
+    const customGuestInput = document.getElementById('custom-guest');
+    const resultArea = document.getElementById('result-area');
+    const generatedUrlEl = document.getElementById('generated-url');
+    const generatedWaEl = document.getElementById('generated-wa');
+    const sendWaBtn = document.getElementById('send-wa-btn');
+    const bulkList = document.getElementById('bulk-list');
+    const filterBulk = document.getElementById('filter-bulk');
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    // Deteksi URL dasar otomatis
+    const originUrl = window.location.origin;
+    baseUrlInput.value = originUrl.startsWith('http')
+      ? `${originUrl}/`
+      : window.location.href.replace(/buat-link\.html.*$/, 'index.html');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function buildLink(nama) {
+      const base = baseUrlInput.value.trim().replace(/\/$/, '');
+      const sep = base.endsWith('.html') ? '?' : '/?';
+      return `${base}${sep}to=${encodeURIComponent(nama)}`;
+    }
+
+    function buildWaText(nama, url) {
+      return `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nDengan hormat, kami mengundang *${nama}* untuk menghadiri Pelantikan PK IMM K.H. Ahmad Dahlan FMIPA UNIMED Periode Amaliyah 2026–2027 pada:\n\nHari/Tgl: Ahad, 6 Desember 2026\nPukul: 09.00 WIB – Selesai\nTempat: Aula BPSDM Sumut\n\nSilakan buka undangan digital berikut untuk detail & konfirmasi kehadiran:\n${url}\n\nBillahi fii sabililhaq, fastabiqul khairat.`;
+    }
+
+    function updatePreview() {
+      const nama = customGuestInput.value.trim();
+      resultArea.classList.toggle('hidden', !nama);
+      if (!nama) return;
+
+      const url = buildLink(nama);
+      const waText = buildWaText(nama, url);
+      generatedUrlEl.textContent = url;
+      generatedWaEl.textContent = waText;
+      sendWaBtn.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`${label} berhasil disalin.`);
+      } catch {
+        showToast('Gagal menyalin otomatis, silakan salin manual.');
+      }
+    }
+
+    function renderBulk(keyword = '') {
+      const q = keyword.trim().toLowerCase();
+      const filtered = DAFTAR_TAMU.filter((n) => n.toLowerCase().includes(q));
+      bulkList.innerHTML = '';
+
+      filtered.forEach((nama) => {
+        const url = buildLink(nama);
+        const item = document.createElement('div');
+        item.className = 'bulk-item';
+
+        const info = document.createElement('div');
+        const title = document.createElement('div');
+        title.className = 'bulk-name';
+        title.textContent = nama;
+        const sub = document.createElement('div');
+        sub.className = 'bulk-link';
+        sub.textContent = url;
+        info.append(title, sub);
+
+        const btns = document.createElement('div');
+        btns.className = 'bulk-btns';
+
+        const pickBtn = document.createElement('button');
+        pickBtn.type = 'button';
+        pickBtn.className = 'btn-mini';
+        pickBtn.textContent = 'Pilih';
+        pickBtn.onclick = () => {
+          customGuestInput.value = nama;
+          updatePreview();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn-mini';
+        copyBtn.textContent = 'Salin';
+        copyBtn.onclick = () => copyText(buildLink(nama), `Link ${nama}`);
+
+        const waBtn = document.createElement('a');
+        waBtn.className = 'btn-mini';
+        waBtn.target = '_blank';
+        waBtn.rel = 'noopener noreferrer';
+        waBtn.textContent = 'WA';
+        waBtn.href = `https://wa.me/?text=${encodeURIComponent(buildWaText(nama, buildLink(nama)))}`;
+
+        btns.append(pickBtn, copyBtn, waBtn);
+        item.append(info, btns);
+        bulkList.appendChild(item);
+      });
+    }
+
+    customGuestInput.addEventListener('input', updatePreview);
+    baseUrlInput.addEventListener('input', () => {
+      updatePreview();
+      renderBulk(filterBulk.value);
+    });
+    filterBulk.addEventListener('input', (e) => renderBulk(e.target.value));
+
+    document.getElementById('preview-tab-btn').addEventListener('click', () => {
+      const nama = customGuestInput.value.trim();
+      if (!nama) return showToast('Masukkan nama penerima terlebih dahulu.');
+      window.open(buildLink(nama), '_blank', 'noopener');
+    });
+
+    document.getElementById('copy-link-btn').addEventListener('click', () => {
+      const nama = customGuestInput.value.trim();
+      if (nama) copyText(buildLink(nama), 'Link undangan');
+    });
+
+    document.getElementById('copy-wa-btn').addEventListener('click', () => {
+      const nama = customGuestInput.value.trim();
+      if (nama) copyText(buildWaText(nama, buildLink(nama)), 'Pesan & link WhatsApp');
+    });
+
+    document.getElementById('copy-all-btn').addEventListener('click', () => {
+      const all = DAFTAR_TAMU.map((nama) => `${nama}\n${buildLink(nama)}`).join('\n\n');
+      copyText(all, 'Semua 47 link');
+    });
+
+    renderBulk();
+  </script>
+</body>
+</html>
