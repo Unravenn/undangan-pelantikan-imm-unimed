@@ -1,7 +1,7 @@
 const EVENT_CONFIG = {
   apiUrl: 'TEMPEL_URL_WEB_APP_DI_SINI',
   targetIso: '2026-12-06T09:00:00+07:00',
-  venueFull: 'Aula Disporasu, Jl. Williem Iskandar No. 9, Medan Estate',
+  venueFull: 'Aula Disporasu, Jl. Williem Iskandar No. 9, Kenangan Baru, Kab. Deli Serdang',
   calendarTitle: 'Pelantikan PK IMM K.H. Ahmad Dahlan FMIPA UNIMED',
   calendarDates: '20261206T020000Z/20261206T053000Z',
   calendarDetails: 'Pelantikan Pimpinan Komisariat Ikatan Mahasiswa Muhammadiyah K.H. Ahmad Dahlan FMIPA UNIMED.'
