@@ -51,6 +51,13 @@ const BPH_GROUPS = [
   ],
   [
     { role: 'Bendahara Umum', name: 'Putri Matslija', head: true }
+  ],
+  [
+    { role: 'BPO Organisasi', name: 'Dinda Amanah Gultom' },
+    { role: 'BPO Kader', name: 'Asti Virdasari Wardah' },
+    { role: 'BPO IMMawati', name: 'Bela Aulia Devi' },
+    { role: 'BPO Ekowir', name: 'Eka Putri Pulungan' },
+    { role: 'BPO Medkom', name: 'Syifa Azhara' }
   ]
 ];
 
