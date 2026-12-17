@@ -1,20 +1,20 @@
 :root {
-  --bg-deep: #140507;
-  --bg-card: #22090c;
-  --bg-elevated: rgba(12, 3, 5, 0.55);
-  --maroon-mid: #4e1017;
-  --gold: #d4af37;
-  --gold-soft: #ead49b;
-  --gold-line: rgba(212, 175, 55, 0.24);
-  --gold-line-strong: rgba(212, 175, 55, 0.55);
-  --ivory: #f6f0e6;
-  --ivory-muted: #c9bfb2;
-  --ivory-dim: #95897c;
-  --hadir-bg: rgba(45, 106, 79, 0.35);
+  --bg-deep: #3b070e;
+  --bg-card: #4d0c15;
+  --bg-elevated: rgba(34, 4, 9, 0.62);
+  --maroon-mid: #8c1423;
+  --gold: #e0b438;
+  --gold-soft: #f6e09a;
+  --gold-line: rgba(224, 180, 56, 0.34);
+  --gold-line-strong: rgba(246, 224, 154, 0.62);
+  --ivory: #fbf6ed;
+  --ivory-muted: #dfd3c3;
+  --ivory-dim: #bba996;
+  --hadir-bg: rgba(45, 106, 79, 0.38);
   --hadir-text: #95d5b2;
-  --hadir-border: rgba(116, 198, 157, 0.35);
-  --absen-bg: rgba(149, 137, 124, 0.16);
-  --absen-text: #c9bfb2;
+  --hadir-border: rgba(116, 198, 157, 0.38);
+  --absen-bg: rgba(187, 169, 150, 0.18);
+  --absen-text: #dfd3c3;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
@@ -33,9 +33,10 @@ body {
   font-family: var(--font-sans);
   background-color: var(--bg-deep);
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(92, 18, 27, 0.55), rgba(20, 5, 7, 0.9) 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.11' stroke-width='1'%3E%3Cpath d='M48 8 C58 22, 58 36, 48 48 C38 36, 38 22, 48 8 Z'/%3E%3Cpath d='M48 88 C58 74, 58 60, 48 48 C38 60, 38 74, 48 88 Z'/%3E%3Cpath d='M8 48 C22 38, 36 38, 48 48 C36 58, 22 58, 8 48 Z'/%3E%3Cpath d='M88 48 C74 38, 60 38, 48 48 C60 58, 74 58, 88 48 Z'/%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='96' cy='0' r='16'/%3E%3Ccircle cx='0' cy='96' r='16'/%3E%3Ccircle cx='96' cy='96' r='16'/%3E%3Ccircle cx='48' cy='24' r='1.5' fill='%23d4af37' fill-opacity='0.14'/%3E%3Ccircle cx='48' cy='72' r='1.5' fill='%23d4af37' fill-opacity='0.14'/%3E%3Ccircle cx='24' cy='48' r='1.5' fill='%23d4af37' fill-opacity='0.14'/%3E%3Ccircle cx='72' cy='48' r='1.5' fill='%23d4af37' fill-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 100% 100%, 96px 96px;
+    radial-gradient(circle at 50% 0%, rgba(224, 180, 56, 0.18), transparent 45%),
+    radial-gradient(circle at 50% 22%, rgba(162, 23, 39, 0.72), rgba(59, 7, 14, 0.94) 75%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23e0b438' stroke-opacity='0.18' stroke-width='1'%3E%3Cpath d='M48 8 C58 22, 58 36, 48 48 C38 36, 38 22, 48 8 Z'/%3E%3Cpath d='M48 88 C58 74, 58 60, 48 48 C38 60, 38 74, 48 88 Z'/%3E%3Cpath d='M8 48 C22 38, 36 38, 48 48 C36 58, 22 58, 8 48 Z'/%3E%3Cpath d='M88 48 C74 38, 60 38, 48 48 C60 58, 74 58, 88 48 Z'/%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='96' cy='0' r='16'/%3E%3Ccircle cx='0' cy='96' r='16'/%3E%3Ccircle cx='96' cy='96' r='16'/%3E%3Ccircle cx='48' cy='24' r='1.5' fill='%23e0b438' fill-opacity='0.22'/%3E%3Ccircle cx='48' cy='72' r='1.5' fill='%23e0b438' fill-opacity='0.22'/%3E%3Ccircle cx='24' cy='48' r='1.5' fill='%23e0b438' fill-opacity='0.22'/%3E%3Ccircle cx='72' cy='48' r='1.5' fill='%23e0b438' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 96px 96px;
   color: var(--ivory);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -64,7 +65,9 @@ body.lock-scroll {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: radial-gradient(circle at 50% 18%, var(--maroon-mid) 0%, var(--bg-deep) 78%);
+  background:
+    radial-gradient(circle at 50% 10%, rgba(224, 180, 56, 0.22), transparent 45%),
+    radial-gradient(circle at 50% 25%, var(--maroon-mid) 0%, var(--bg-deep) 80%);
   padding: 1.25rem;
   display: flex;
   overflow: hidden;
@@ -323,12 +326,12 @@ button, .btn-outline, .btn-gold {
 }
 
 .card {
-  background: rgba(34, 9, 12, 0.94);
+  background: linear-gradient(165deg, rgba(94, 15, 25, 0.94), rgba(56, 7, 14, 0.96));
   border: 1px solid var(--gold-line);
   border-radius: 16px;
   padding: 1.6rem 1.35rem;
   margin-bottom: 1.15rem;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(246, 224, 154, 0.14);
   transform-style: preserve-3d;
 }
 
@@ -595,7 +598,7 @@ button, .btn-outline, .btn-gold {
   margin: auto;
   max-width: 92vw;
   max-height: 90vh;
-  background: #140507;
+  background: var(--bg-deep);
   border: 1px solid var(--gold-line-strong);
   border-radius: 14px;
   padding: 0.75rem;
@@ -1194,7 +1197,7 @@ label, .field-label {
   max-width: 90vw;
   padding: 0.7rem 1.1rem;
   border-radius: 10px;
-  background: #2b0c10;
+  background: var(--bg-card);
   border: 1px solid var(--gold-line-strong);
   color: var(--ivory);
   font-size: 0.82rem;
